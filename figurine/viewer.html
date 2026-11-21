@@ -13,7 +13,7 @@ cam.up.set(0,0,1);
 s.add(new THREE.HemisphereLight(0xffffff,0x887766,1.6));
 const d=new THREE.DirectionalLight(0xffffff,1.8);d.position.set(-80,-150,200);s.add(d);
 const d2=new THREE.DirectionalLight(0xffffff,0.6);d2.position.set(150,100,80);s.add(d2);
-const parts=[['1_peau',0xe0b090],['2_noir',0x222222],['3_marron',0x4a3020],['4_vert',0x5d6b3a],['5_gris',0xb0b4b8]];
+const parts=[['1_peau',0xe0b090],['2_noir',0x1e1e1e],['3_gris',0x8f9296],['4_vert',0x5d6b3a]];
 let n=0;const L=new STLLoader();
 for(const [f,c] of parts){L.load('stl/figurine_'+f+'.stl',g=>{g.computeVertexNormals();s.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:0.6,metalness:f.includes('gris')?0.3:0})));if(++n==parts.length)window.ready=true;});}
 window.view=(az,el,dist)=>{const a=az*Math.PI/180,e=el*Math.PI/180;cam.position.set(dist*Math.cos(e)*Math.sin(a),-dist*Math.cos(e)*Math.cos(a),50+dist*Math.sin(e));cam.lookAt(0,0,50);ctl.update();r.render(s,cam);};
