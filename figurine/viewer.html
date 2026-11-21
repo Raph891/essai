@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Figurine</title>
+<style>html,body{margin:0;height:100%;background:#e9e6e1}canvas{display:block}</style></head><body>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0xe9e6e1);
+const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,1,2000);
+const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(0,0,50);
+cam.up.set(0,0,1);
+s.add(new THREE.HemisphereLight(0xffffff,0x887766,1.6));
+const d=new THREE.DirectionalLight(0xffffff,1.8);d.position.set(-80,-150,200);s.add(d);
+const d2=new THREE.DirectionalLight(0xffffff,0.6);d2.position.set(150,100,80);s.add(d2);
+const parts=[['1_peau',0xe0b090],['2_noir',0x222222],['3_marron',0x4a3020],['4_vert',0x5d6b3a],['5_gris',0xb0b4b8]];
+let n=0;const L=new STLLoader();
+for(const [f,c] of parts){L.load('stl/figurine_'+f+'.stl',g=>{g.computeVertexNormals();s.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:0.6,metalness:f.includes('gris')?0.3:0})));if(++n==parts.length)window.ready=true;});}
+window.view=(az,el,dist)=>{const a=az*Math.PI/180,e=el*Math.PI/180;cam.position.set(dist*Math.cos(e)*Math.sin(a),-dist*Math.cos(e)*Math.cos(a),50+dist*Math.sin(e));cam.lookAt(0,0,50);ctl.update();r.render(s,cam);};
+window.view(25,12,260);
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(s,cam);})();
+</script></body></html>
