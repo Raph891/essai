@@ -6,6 +6,7 @@ from hull import *
 
 KERF_NOTE = "Kerf laser ~0.2 mm non compensé"
 STITCH_STEP, STITCH_IN, STITCH_D = 150.0, 10.0, 3.0
+SHAFT_H = 385.0   # hauteur de tableau pour moteur arbre court (S = 15" = 381 mm)
 STATIONS = {'C1': 900, 'C2': 2000, 'C3': 3100}
 
 class Part:
@@ -96,7 +97,7 @@ def transom():
     c1, c2, sh = [line(n)[0] for n in ('bouchain1', 'bouchain2', 'liston')]
     v = lambda z: (z - c1[2]) / math.cos(RAKE)
     half = [(0, v(c1[2])), (c1[1], v(c1[2])), (c2[1], v(c2[2])), (sh[1], v(sh[2]))]
-    notch_h, notch_w = 400.0, 260.0       # découpe moteur arbre court (15")
+    notch_h, notch_w = SHAFT_H, 260.0     # découpe moteur arbre court 15" (381 mm) + 4 mm
     pts = half + [(notch_w+60, v(sh[2])), (notch_w, notch_h), (0, notch_h)]
     full = [(x, y) for x, y in pts] + [(-x, y) for x, y in reversed(pts)]
     poly = Polygon(full).buffer(0)
@@ -149,13 +150,28 @@ def seats():
     out.append(Part('PONT_AV_BABORD', Polygon(np.vstack([a, b[::-1]])).buffer(0), 6, 1, note='Pont avant (caisson) — demi'))
     return [p.orient() for p in out]
 
+def motor_parts():
+    out = []
+    # contre-plaque intérieure de serrage moteur (sous l'encoche) : tableau 24 + 12 = 36 mm
+    out.append(Part('CONTRE_PLAQUE_MOTEUR', Polygon([(0,0),(560,0),(560,230),(0,230)]).buffer(-20).buffer(20), 12, 1,
+                    note='Renfort intérieur du tableau, collé sous l\'encoche moteur (épaisseur totale 36 mm)'))
+    # genoux de tableau (angle intérieur fond/tableau = 77° pour une quête de 13°)
+    a = math.radians(13); g = Polygon([(0,0),(320,0),(260*math.sin(a), 260*math.cos(a))])
+    g = g.difference(Point(0,0).buffer(22, 16))          # anguiller dans l'angle
+    out.append(Part('GENOU_TABLEAU', g, 12, 2, note='Genoux reliant le tableau au fond, à ±250 mm de l\'axe'))
+    # plaque constructeur gravée
+    out.append(Part('PLAQUE_CONSTRUCTEUR', Polygon([(0,0),(220,0),(220,110),(0,110)]).buffer(-8).buffer(8), 6, 1,
+                    note='Plaque gravée : puissance maxi / charge / construction amateur'))
+    return [p.orient() for p in out]
+
 def all_parts():
     parts = []
     for p in hull_panels() + bulkheads() + seats():
         parts.append(p)
         if 'BABORD' in p.name:
             parts.append(p.mirrored(p.name.replace('BABORD', 'TRIBORD')))
-    parts.insert(len(parts), transom())
+    parts.append(transom())
+    parts += motor_parts()
     return parts
 
 if __name__ == '__main__':

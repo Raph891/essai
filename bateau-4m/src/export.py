@@ -28,6 +28,10 @@ for p in parts:
         for l in lines_of(m):
             msp.add_lwpolyline(l, dxfattribs={'layer': 'GRAVURE'})
             msp.add_text(lab, height=25, dxfattribs={'layer': 'GRAVURE'}).set_placement((l[0][0]+8, l[0][1]+20))
+    if p.name == 'PLAQUE_CONSTRUCTEUR':
+        for k, txt in enumerate(['SKIFF ETE 4,00 m - CONSTRUCTION AMATEUR', 'PUISSANCE MAXI : 4,4 kW (6 CV)', 'CHARGE MAXI : 3 PERS. / 300 kg', 'ARBRE COURT 15 pouces (381 mm)']):
+            msp.add_text(txt, height=8, dxfattribs={'layer': 'GRAVURE'}).set_placement((14, 84 - k*20))
+        doc.saveas(f'{OUT}/dxf/{p.name}.dxf'); continue
     c = p.poly.representative_point()
     msp.add_text(f'{p.name} {p.thick}mm', height=22, dxfattribs={'layer': 'GRAVURE'}).set_placement((c.x-150, c.y))
     doc.saveas(f'{OUT}/dxf/{p.name}.dxf')
@@ -60,8 +64,8 @@ def plate_lines(pdf):
         col = '#1f5fa8' if X > 2000 else '#c0392b'; s = 1 if X > 2000 else -1
         ax3.plot(s*np.r_[0, pts[:,1]], np.r_[pts[0,2], pts[:,2]], col, lw=1.2)
     ax3.axvline(0, color='k', lw=.8); ax3.set_aspect('equal'); ax3.set_title('Couples (AR à g. / AV à dr.)'); ax3.grid(alpha=.25)
-    fig.text(.05, .06, 'Longueur hors-tout 4,00 m · Bau maxi 1,61 m · Creux au milieu 0,52 m · Poids coque estimé 75–90 kg · Charge 3 adultes / 300 kg · Moteur hors-bord arbre court 2,5 à 6 CV (sans permis)\n'
-             'Fond 9 mm · Bordés 6 mm · Cloisons 9 mm · Tableau 2×12 mm · Assemblage cousu-collé époxy, joints congés + tissu verre 200 g/m² ext. · Caissons étanches AV et AR (réserve de flottabilité)', fontsize=10)
+    fig.text(.05, .06, 'Longueur hors-tout 4,00 m · Bau maxi 1,61 m · Creux au milieu 0,52 m · Poids coque estimé 75–90 kg · Charge 3 adultes / 300 kg · Hors-bord arbre court 15" (381 mm), 4 à 6 CV maxi (sans permis)\n'
+             'Fond 9 mm · Bordés 6 mm · Cloisons 9 mm · Tableau 2×12 mm + contre-plaque 12 mm (36 mm au serrage) + 2 genoux · Assemblage cousu-collé époxy, joints congés + tissu verre 200 g/m² ext. · Caissons étanches AV et AR (réserve de flottabilité)', fontsize=10)
     fig.text(.97, .02, 'Plan d\'étude — à valider sur maquette 1:10 avant découpe', ha='right', fontsize=9, style='italic', color='#a00')
     pdf.savefig(fig); fig.savefig(f'{OUT}/images/plan_de_formes.png', dpi=110); plt.close(fig)
 
@@ -78,7 +82,7 @@ def draw_part(ax, p, dx, dy):
 
 def plate_parts(pdf):
     groups = [('Panneaux de coque (bâbord ; tribord = symétrique)', [p for p in parts if p.name.split('_')[0] in ('FOND', 'VIRURE') and 'BABORD' in p.name]),
-              ('Cloisons, bancs, pont, tableau (bâbord + pièces uniques)', [p for p in parts if p.name.split('_')[0] in ('CLOISON', 'BANC', 'PONT', 'TABLEAU') and 'TRIBORD' not in p.name])]
+              ('Cloisons, bancs, pont, tableau (bâbord + pièces uniques)', [p for p in parts if p.name.split('_')[0] in ('CLOISON', 'BANC', 'PONT', 'TABLEAU', 'CONTRE', 'GENOU', 'PLAQUE') and 'TRIBORD' not in p.name])]
     for gi, (title, ps) in enumerate(groups):
         fig, ax = plt.subplots(figsize=(16.5, 11.7)); fig.suptitle(f'Planche {gi+2} — {title}', fontsize=14, weight='bold')
         x = y = 0; rowh = 0

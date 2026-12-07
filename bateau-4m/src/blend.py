@@ -2,7 +2,7 @@ import bpy, bmesh, math, sys, numpy as np
 from mathutils import Vector
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from hull import line, section, RAKE
-from parts import section_poly, halfwidth_at, STATIONS
+from parts import section_poly, halfwidth_at, STATIONS, SHAFT_H
 OUT = '/home/user/essai/bateau-4m'
 S = 0.001  # mm -> m
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -68,8 +68,8 @@ def planar_poly(name, pts3, material, thick):
 # tableau
 p1, p2, p3 = c1[0], c2[0], sh[0]
 def tpt(y, z): return np.array([z*math.tan(RAKE), y, z])
-half = [tpt(p1[1], p1[2]), tpt(p2[1], p2[2]), tpt(p3[1], p3[2]), tpt(320, p3[2]), tpt(260, p1[2]+400*math.cos(RAKE))]
-full = [tpt(0, p1[2])] + half + [tpt(-260, p1[2]+400*math.cos(RAKE)), tpt(-320, p3[2])] + [np.array([q[0], -q[1], q[2]]) for q in reversed(half[:3])]
+half = [tpt(p1[1], p1[2]), tpt(p2[1], p2[2]), tpt(p3[1], p3[2]), tpt(320, p3[2]), tpt(260, p1[2]+SHAFT_H*math.cos(RAKE))]
+full = [tpt(0, p1[2])] + half + [tpt(-260, p1[2]+SHAFT_H*math.cos(RAKE)), tpt(-320, p3[2])] + [np.array([q[0], -q[1], q[2]]) for q in reversed(half[:3])]
 boat.append(planar_poly('Tableau', full, M['bois'], 24))
 
 # cloisons
@@ -113,20 +113,35 @@ for sgn in (1, -1):
     cu.bevel_depth = .018; cu.bevel_resolution = 3
     ob = bpy.data.objects.new('Liston', cu); bpy.context.collection.objects.link(ob); ob.data.materials.append(M['liston']); boat.append(ob)
 
-# moteur hors-bord 5 CV (simplifié)
-tz = (c1[0][2]+400*math.cos(RAKE)); tx = tz*math.tan(RAKE)
-def add(prim, loc, scale, material, rot=(0, 0, 0)):
+# moteur hors-bord 6 CV arbre court (générique, proportions réalistes)
+tz = (c1[0][2]+SHAFT_H*math.cos(RAKE)); tx = tz*math.tan(RAKE)
+def add(prim, loc, scale, material, rot=(0, 0, 0), smooth=True):
     getattr(bpy.ops.mesh, prim)(location=loc, rotation=rot); o = bpy.context.active_object; o.scale = scale; o.data.materials.append(material)
-    bpy.ops.object.shade_smooth(); boat.append(o); return o
-mx = (tx-170)*S
-add('primitive_uv_sphere_add', (mx-.04, 0, tz*S+.2), (.24, .15, .17), M['capot'])
-add('primitive_cube_add', (mx-.02, 0, tz*S+.06), (.13, .09, .05), M['capot'])
-add('primitive_cylinder_add', (mx, 0, tz*S-.1), (.05, .035, .32), M['gris'])
-add('primitive_cylinder_add', (mx-.01, 0, tz*S-.42), (.06, .06, .05), M['gris'], (0, math.pi/2, 0))
-add('primitive_cylinder_add', (mx-.08, 0, tz*S-.42), (.11, .11, .008), M['noir'], (0, math.pi/2, 0))
-add('primitive_cube_add', (tx*S+.0, 0, tz*S+.02), (.04, .09, .05), M['inox'])
-# barre franche
-add('primitive_cylinder_add', (mx+.25, 0, tz*S+.13), (.015, .015, .25), M['noir'], (0, math.pi/2-.15, 0))
+    if smooth: bpy.ops.object.shade_smooth()
+    boat.append(o); return o
+TX, TZ = tx*S, tz*S
+X0 = TX - 0.13                       # axe de l'embase
+ZP = c1[0][2]*S - 0.01               # plaque anti-cavitation au niveau du fond
+add('primitive_cube_add', (TX-0.035, 0, TZ-0.05), (0.04, 0.085, 0.09), M['gris'], smooth=False)          # étrier de fixation
+for sy in (-.05, .05):
+    add('primitive_cylinder_add', (TX+0.03, sy, TZ-0.06), (0.009, 0.009, 0.05), M['inox'], (0, math.pi/2, 0))  # vis de serrage
+    add('primitive_cylinder_add', (TX+0.08, sy, TZ-0.06), (0.03, 0.006, 0.006), M['inox'])                   # papillons
+add('primitive_cube_add', (X0, 0, TZ+0.04), (0.075, 0.068, 0.10), M['gris'], smooth=False)            # carter intermédiaire
+cw = add('primitive_cube_add', (X0-0.03, 0, TZ+0.29), (0.23, 0.15, 0.15), M['capot'])                 # capot
+bv = cw.modifiers.new('bv', 'BEVEL'); bv.width = 0.45; bv.segments = 6; bv.limit_method = 'NONE'
+add('primitive_cube_add', (X0, 0, (ZP+TZ)/2), (0.055, 0.03, (TZ-ZP)/2), M['gris'], smooth=False)         # jambe
+add('primitive_cube_add', (X0-0.05, 0, ZP), (0.15, 0.085, 0.004), M['gris'], smooth=False)              # plaque anti-cavitation
+add('primitive_cylinder_add', (X0-0.02, 0, ZP-0.11), (0.043, 0.043, 0.13), M['gris'], (0, math.pi/2, 0))  # torpille
+add('primitive_cube_add', (X0+0.02, 0, ZP-0.21), (0.05, 0.007, 0.06), M['gris'], smooth=False)           # aileron
+XP = X0 - 0.17
+add('primitive_cylinder_add', (XP, 0, ZP-0.11), (0.03, 0.03, 0.04), M['noir'], (0, math.pi/2, 0))       # moyeu
+for k in range(3):
+    a = k*2*math.pi/3
+    add('primitive_cube_add', (XP, 0.065*math.sin(a), ZP-0.11+0.065*math.cos(a)), (0.006, 0.04, 0.055), M['noir'], (a, 0.35, 0), smooth=False)
+tl = add('primitive_cylinder_add', (X0+0.33, 0, TZ+0.16), (0.016, 0.016, 0.28), M['noir'], (0, math.pi/2-0.12, 0))  # barre franche
+add('primitive_cylinder_add', (X0+0.63, 0, TZ+0.196), (0.022, 0.022, 0.07), M['noir'], (0, math.pi/2-0.12, 0))       # poignée
+# nourrice 12 L
+add('primitive_cube_add', (1.05, 0.38, 0.128+0.12), (0.19, 0.13, 0.12), mat('Nourrice', (.55, .03, .02), .45), smooth=False)
 
 # avirons posés sur les bancs
 for sgn in (1, -1):
@@ -167,6 +182,7 @@ views = {
   'rendu_3-4_avant': ((4.6, -3.6, 2.2), (0.1, 0, 0.25)),
   'rendu_interieur': ((-4.0, 2.2, 3.1), (0.3, 0, 0.1)),
   'rendu_profil':    ((0.4, -7.0, 1.1), (0.0, 0, 0.35)),
+  'rendu_moteur':    ((-4.4, -2.5, 1.3), (-2.05, 0, 0.25)),
 }
 for name, (loc, tgt) in views.items():
     look(loc, tgt); sc.render.filepath = f'{OUT}/images/{name}.png'; bpy.ops.render.render(write_still=True)

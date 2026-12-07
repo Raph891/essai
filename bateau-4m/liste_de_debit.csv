@@ -22,4 +22,7 @@ BANC_AR_TRIBORD;12;1;735;400;0.285;Dessus banc arrière — demi
 BANC_CENTRAL;12;1;1511;260;0.386;Banc central (une pièce)
 PONT_AV_BABORD;6;1;920;568;0.271;Pont avant (caisson) — demi
 PONT_AV_TRIBORD;6;1;920;568;0.271;Pont avant (caisson) — demi
-TABLEAU;12;2;1380;539;1.154;Tableau arrière — 2 couches de 12 mm contrecollées (24 mm)
+TABLEAU;12;2;1380;539;1.137;Tableau arrière — 2 couches de 12 mm contrecollées (24 mm)
+CONTRE_PLAQUE_MOTEUR;12;1;560;230;0.128;Renfort intérieur du tableau, collé sous l'encoche moteur (épaisseur totale 36 mm)
+GENOU_TABLEAU;12;2;364;207;0.08;Genoux reliant le tableau au fond, à ±250 mm de l'axe
+PLAQUE_CONSTRUCTEUR;6;1;220;110;0.024;Plaque gravée : puissance maxi / charge / construction amateur
