@@ -1,0 +1,28 @@
+piece;epaisseur_mm;quantite;longueur_mm;largeur_mm;surface_m2;description
+FOND_AR_BABORD;9;1;1750;561;0.921;Fond (demi) — morceau AR
+FOND_AR_TRIBORD;9;1;1750;561;0.921;Fond (demi) — morceau AR
+FOND_AV_BABORD;9;1;1970;544;0.67;Fond (demi) — morceau AV
+FOND_AV_TRIBORD;9;1;1970;544;0.67;Fond (demi) — morceau AV
+VIRURE_BASSE_AR_BABORD;6;1;2097;291;0.527;Virure basse — morceau AR
+VIRURE_BASSE_AR_TRIBORD;6;1;2097;291;0.527;Virure basse — morceau AR
+VIRURE_BASSE_AV_BABORD;6;1;1940;301;0.467;Virure basse — morceau AV
+VIRURE_BASSE_AV_TRIBORD;6;1;1940;301;0.467;Virure basse — morceau AV
+VIRURE_HAUTE_AR_BABORD;6;1;1844;345;0.602;Virure haute — morceau AR
+VIRURE_HAUTE_AR_TRIBORD;6;1;1844;345;0.602;Virure haute — morceau AR
+VIRURE_HAUTE_AV_BABORD;6;1;2388;329;0.726;Virure haute — morceau AV
+VIRURE_HAUTE_AV_TRIBORD;6;1;2388;329;0.726;Virure haute — morceau AV
+CLOISON_C1_BABORD;9;1;739;324;0.217;Cloison banc arrière (caisson étanche) — demi
+CLOISON_C1_TRIBORD;9;1;739;324;0.217;Cloison banc arrière (caisson étanche) — demi
+CLOISON_C2_BABORD;9;1;748;325;0.118;Membrure banc central — demi (évidée)
+CLOISON_C2_TRIBORD;9;1;748;325;0.118;Membrure banc central — demi (évidée)
+CLOISON_C3_BABORD;9;1;570;470;0.206;Cloison avant (caisson étanche) — demi
+CLOISON_C3_TRIBORD;9;1;570;470;0.206;Cloison avant (caisson étanche) — demi
+BANC_AR_BABORD;12;1;735;400;0.285;Dessus banc arrière — demi
+BANC_AR_TRIBORD;12;1;735;400;0.285;Dessus banc arrière — demi
+BANC_CENTRAL;12;1;1511;260;0.386;Banc central (une pièce)
+PONT_AV_BABORD;6;1;920;568;0.271;Pont avant (caisson) — demi
+PONT_AV_TRIBORD;6;1;920;568;0.271;Pont avant (caisson) — demi
+TABLEAU;12;2;1380;539;1.137;Tableau arrière — 2 couches de 12 mm contrecollées (24 mm)
+CONTRE_PLAQUE_MOTEUR;12;1;560;230;0.128;Renfort intérieur du tableau, collé sous l'encoche moteur (épaisseur totale 36 mm)
+GENOU_TABLEAU;12;2;364;207;0.08;Genoux reliant le tableau au fond, à ±250 mm de l'axe
+PLAQUE_CONSTRUCTEUR;6;1;220;110;0.024;Plaque gravée : puissance maxi / charge / construction amateur
