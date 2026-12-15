@@ -47,8 +47,7 @@ footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
     <h1>Raphael, version figurine</h1>
     <p>Une statuette low-poly en sombrero et poncho, maraca à la main, prête à imprimer sur une Bambu Lab X2D.</p>
     <div class="facts"><span>180 mm de haut</span><span>130 × 82 mm au sol</span><span>Un seul bloc, maillage fermé</span></div>
-    <a class="btn" id="dl" href="/_blob/bb6d6441cb1422e80c9874418dc9945c" target="_blank" rel="noopener">Télécharger le fichier 3MF</a>
-    <p class="note" style="margin-top:10px">Le fichier s'ouvre directement dans Bambu Studio ou PrusaSlicer.</p>
+    <p class="note">Envie de l'imprimer ? Demande le fichier 3MF à Raphael : il s'ouvre directement dans Bambu Studio.</p>
   </div>
 </header>
 
@@ -87,14 +86,9 @@ const step=d=>gal.scrollBy({left:d*gal.firstElementChild.offsetWidth,behavior:'s
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 gal.tabIndex=0;gal.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
-const dl=document.getElementById('dl');let dlns=null;
-if(window.claude&&claude.use)claude.use('downloads').then(n=>{dlns=n}).catch(()=>{});
-dl.addEventListener('click',async e=>{if(!dlns)return;e.preventDefault();
-  try{const b=await (await fetch(dl.getAttribute('href'))).blob();await dlns.save({filename:'figurine_raphael.3mf',data:b})}
-  catch(err){window.open(dl.href,'_blank')}});
+
 }
 import * as THREE from 'three';
-import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const box=document.getElementById('vue3d'),etat=document.getElementById('etat');
 try{
@@ -108,12 +102,15 @@ try{
   const f=new THREE.DirectionalLight(0xffd9c8,1.0);f.position.set(250,100,-200);scene.add(f);
   const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
   const ro=new ResizeObserver(size);ro.observe(box);
-  const res=await fetch('/_blob/5e03d62ec45006dd3ddfa64644ea40ae');
+  const res=await fetch('modele.json');
   const total=+res.headers.get('Content-Length')||0;const rd=res.body.getReader();const parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
     etat.textContent=`Chargement du modèle 3D… ${(got/1048576).toFixed(1)} Mo`+(total?` sur ${(total/1048576).toFixed(1)}`:'');}
-  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
-  const g=new STLLoader().parse(buf.buffer);g.rotateX(-Math.PI/2);g.computeBoundingBox();
+  const blob=new Blob(parts);const d=JSON.parse(await blob.text());
+  const pos=new Float32Array(d.v.length);for(let i=0;i<d.v.length;i++)pos[i]=d.lo[i%3]+d.v[i]*d.s;
+  let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(d.f);
+  g=g.toNonIndexed();
+  g.rotateX(-Math.PI/2);g.computeBoundingBox();
   const c=new THREE.Vector3();g.boundingBox.getCenter(c);g.translate(-c.x,-g.boundingBox.min.y,-c.z);g.computeVertexNormals();
   const mat=new THREE.MeshStandardMaterial({color:0xe08f74,metalness:0.75,roughness:0.32,flatShading:true});
   scene.add(new THREE.Mesh(g,mat));
