@@ -10,3 +10,4 @@ out
 statue/*.stl
 statue/.cache/
 __pycache__/
+statue/rendu_*_vue[0-9].png
