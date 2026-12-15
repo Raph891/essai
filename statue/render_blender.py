@@ -180,10 +180,13 @@ if args.only in ("hero", "all"):
     shoot(-24, 8, 70, 4.9, H * 0.52, 1600, 2000, out + "_hero.png")
 if args.only in ("vues", "all"):
     parts = []
-    for i, az in enumerate((0, -40, 180)):
+    # la caméra reste devant le fond : pour le dos, on tourne la figurine
+    for i, (az, rot) in enumerate(((0, 0), (-40, 0), (-20, 180))):
+        fig.rotation_euler.z = math.radians(rot)
         p = f"{out}_vue{i}.png"
         shoot(az, 6, 70, 5.0, H * 0.52, 900, 1200, p)
         parts.append(p)
+    fig.rotation_euler.z = 0
     # planche 3 vues
     imgs = [bpy.data.images.load(p) for p in parts]
     w, h = imgs[0].size
