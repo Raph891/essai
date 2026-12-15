@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figurine Raphael au sombrero</title>
+<meta name="claude:search" content="Page de présentation d'une figurine imprimée en 3D au style low-poly : un personnage en sombrero et poncho qui tient une maraca, sur un socle gravé RAPHAEL. On y voit des rendus en cuivre rosé, un visualiseur 3D à faire tourner et le fichier 3MF à télécharger pour l'imprimer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3e7e2,#1c1214);--panel:light-dark(#ead6cf,#2a1b1e);--ink:light-dark(#2a1517,#f6e9e4);--soft:light-dark(#6d4a46,#c9a9a1);--cu:#d9826a;--hot:#ffb347}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 16px}
+p{margin:0 0 12px;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px 0 40px}
+header img{width:100%;border-radius:18px;display:block;box-shadow:0 20px 60px #0004}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.facts span{background:var(--panel);padding:8px 14px;border-radius:999px;font-weight:600}
+.btn{display:inline-block;background:var(--cu);color:#1c1214;font-weight:800;padding:14px 22px;border-radius:12px;text-decoration:none;min-height:44px}
+.btn:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+section{padding:40px 0;border-top:1px solid color-mix(in srgb,var(--cu) 30%,transparent)}
+#vue3d{position:relative;height:min(70vh,620px);background:radial-gradient(circle at 50% 35%,#3a2528,#140c0d);border-radius:18px;overflow:hidden;touch-action:none}
+#vue3d canvas{display:block;width:100%;height:100%}
+#etat{position:absolute;inset:auto 0 16px;text-align:center;color:#f6e9e4;font-weight:600}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:0 0 min(80%,360px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;border-radius:14px;display:block}
+.gal figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.nav{display:flex;gap:10px;margin-top:12px}
+.nav button{min-width:44px;min-height:44px;border-radius:10px;border:0;background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+ul{padding-left:20px;margin:0}li{margin-bottom:6px}
+.note{color:var(--soft);font-size:14px}
+footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
+@media(max-width:800px){header{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="hero.jpg" alt="Rendu de la figurine en cuivre rosé : personnage en sombrero et poncho tenant une maraca, socle RAPHAEL">
+  <div>
+    <h1>Raphael, version figurine</h1>
+    <p>Une statuette low-poly en sombrero et poncho, maraca à la main, prête à imprimer sur une Bambu Lab X2D.</p>
+    <div class="facts"><span>180 mm de haut</span><span>130 × 82 mm au sol</span><span>Un seul bloc, maillage fermé</span></div>
+    <p class="note">Envie de l'imprimer ? Demande le fichier 3MF à Raphael : il s'ouvre directement dans Bambu Studio.</p>
+  </div>
+</header>
+
+<section>
+  <h2>Faites-la tourner</h2>
+  <div id="vue3d"><div id="etat">Chargement du modèle 3D…</div></div>
+  <p class="note" style="margin-top:10px">Glisser pour tourner, molette ou pincer pour zoomer.</p>
+</section>
+
+<section>
+  <h2>Sous tous les angles</h2>
+  <div class="gal" id="gal">
+    <figure><img src="face.jpg" alt="Vue de face"><figcaption>De face</figcaption></figure>
+    <figure><img src="trois-quarts.jpg" alt="Vue de trois quarts"><figcaption>Trois quarts</figcaption></figure>
+    <figure><img src="dos.jpg" alt="Vue de dos"><figcaption>De dos</figcaption></figure>
+  </div>
+  <div class="nav"><button id="prev" aria-label="Image précédente">‹</button><button id="next" aria-label="Image suivante">›</button></div>
+</section>
+
+<section>
+  <h2>Pour l'imprimer</h2>
+  <ul>
+    <li>PLA silk cuivre ou « rose gold » pour l'effet métal des rendus.</li>
+    <li>Couches de 0,12 mm pour garder les détails du visage, 3 parois, remplissage 10 % gyroïde.</li>
+    <li>Supports « arbre » sous le sombrero, la main tendue et la maraca.</li>
+  </ul>
+</section>
+<footer>Modèle généré à partir d'une image, préparé et rendu dans Blender.</footer>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+{
+const gal=document.getElementById('gal');
+const step=d=>gal.scrollBy({left:d*gal.firstElementChild.offsetWidth,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+gal.tabIndex=0;gal.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+
+}
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const box=document.getElementById('vue3d'),etat=document.getElementById('etat');
+try{
+  const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.toneMapping=THREE.ACESFilmicToneMapping;box.prepend(r.domElement);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(35,1,1,3000);
+  const ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.2;
+  scene.add(new THREE.HemisphereLight(0xfff1ea,0x3a2020,1.6));
+  const k=new THREE.DirectionalLight(0xffffff,2.4);k.position.set(-200,300,300);scene.add(k);
+  const f=new THREE.DirectionalLight(0xffd9c8,1.0);f.position.set(250,100,-200);scene.add(f);
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(size);ro.observe(box);
+  const res=await fetch('modele.json');
+  const total=+res.headers.get('Content-Length')||0;const rd=res.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+    etat.textContent=`Chargement du modèle 3D… ${(got/1048576).toFixed(1)} Mo`+(total?` sur ${(total/1048576).toFixed(1)}`:'');}
+  const blob=new Blob(parts);const d=JSON.parse(await blob.text());
+  const pos=new Float32Array(d.v.length);for(let i=0;i<d.v.length;i++)pos[i]=d.lo[i%3]+d.v[i]*d.s;
+  let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(d.f);
+  g=g.toNonIndexed();
+  g.rotateX(-Math.PI/2);g.computeBoundingBox();
+  const c=new THREE.Vector3();g.boundingBox.getCenter(c);g.translate(-c.x,-g.boundingBox.min.y,-c.z);g.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({color:0xe08f74,metalness:0.75,roughness:0.32,flatShading:true});
+  scene.add(new THREE.Mesh(g,mat));
+  const H=g.boundingBox.max.y-g.boundingBox.min.y;
+  ctl.target.set(0,H*0.5,0);cam.position.set(0,H*0.6,H*2.3);ctl.update();
+  etat.textContent='';
+  r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam)});
+}catch(e){etat.textContent='Le visualiseur 3D ne peut pas s’afficher ici. Les images ci-dessous montrent la figurine.';}
+</script>
+</body>
+</html>

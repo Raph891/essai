@@ -7,3 +7,9 @@ out
 .DS_Store
 *.log
 *.tsbuildinfo
+statue/*.stl
+statue/.cache/
+__pycache__/
+statue/rendu_*_vue[0-9].png
+statue/partage/*.stl
+statue/partage/*.3mf
