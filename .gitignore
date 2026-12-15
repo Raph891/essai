@@ -8,3 +8,5 @@ out
 *.log
 *.tsbuildinfo
 statue/*.stl
+statue/.cache/
+__pycache__/
